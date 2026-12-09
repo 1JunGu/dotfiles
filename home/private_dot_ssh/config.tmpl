@@ -1,4 +1,25 @@
-# Global settings
+{{ if (eq .system "client") -}}
+## General use
+Host github.com
+    HostName ssh.github.com
+    Port 443
+    StrictHostKeyChecking no
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/id_ed25519_person
+{{ end }}
+## DKRZ Gitlab
+Host gitlab.dkrz.de
+    HostName gitlab.dkrz.de
+    User git
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/id_ed25519_fdu
+Host git.gitlab.dkrz.de
+    HostName git.gitlab.dkrz.de
+    User git
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/id_ed25519_fdu
+
+## Global settings
 Host *
     ServerAliveInterval 120
     ServerAliveCountMax 15
@@ -13,35 +34,14 @@ Host *
     AddKeysToAgent yes
     ForwardAgent no
 
-{{ if and (eq .system "client") (ne .chezmoi.os "windows") -}}
+    {{ if and (eq .system "client") (ne .chezmoi.os "windows") -}}
     #use socket multiplexing
     ControlMaster auto
     ControlPath ~/.ssh/master-%r@%h-%p
     ControlPersist 3d
-{{ end -}}
+    {{ end -}}
 
-{{ if (eq .system "client") -}}
-## General use
-Host github.com
-    HostName ssh.github.com
-    Port 443
-    StrictHostKeyChecking no
-    IdentitiesOnly yes
-    IdentityFile ~/.ssh/id_ed25519_person
-
-## DKRZ Gitlab
-Host gitlab.dkrz.de
-    HostName gitlab.dkrz.de
-    User git
-    IdentitiesOnly yes
-    IdentityFile ~/.ssh/id_ed25519_fdu
-
-Host git.gitlab.dkrz.de
-    HostName git.gitlab.dkrz.de
-    User git
-    IdentitiesOnly yes
-    IdentityFile ~/.ssh/id_ed25519_fdu
-
+{{ if (eq .system "client") }}
 ## Personal VPS
 Host oracle oracle-panel
     HostName 129.225.187.10
@@ -141,4 +141,4 @@ Host fdu_sms
     Port {{ (bitwardenFields "item" "sms@fdu").port.value }}
     IdentitiesOnly yes
     IdentityFile ~/.ssh/id_ed25519_fdu
-{{ end }}
+{{ end -}}
