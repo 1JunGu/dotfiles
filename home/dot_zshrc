@@ -47,5 +47,9 @@ FZF_CTRL_R_COMMAND= source <(fzf --zsh) #disable fzf ctrl-r history search, use 
 
 (( $+commands[atuin] ))  && eval "$(atuin init zsh --disable-up-arrow)" #atuin SQLite shell history
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)" #zoxide
+
+# load machine specific zshrc
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
 #starship, should be the last line of .zshrc
 (( $+commands[starship] )) && eval "$(starship init zsh)"
