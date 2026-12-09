@@ -16,7 +16,7 @@ function trim(){
 		echo "Usage: trim <image_file> or trim -a"
 		return 1
 	elif [ "$1" = "-a" ]; then
-		find . -name "*.png" |parallel -P 10 -I% --max-args 1 convert -trim -background white % %
+		find . -maxdepth 1 -name "*.png" |parallel -P 10 -I% --max-args 1 convert -trim -background white % %
 	else
 		convert -trim -background white "$1" "$1"
 	fi
