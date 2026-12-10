@@ -148,6 +148,10 @@ rsync -avz ~/.local/offline/ <hpc>:~/
 tar -czf offline-tools.tar.gz -C ~/.local/offline .
 # 在 HPC 上执行：
 tar -xzf offline-tools.tar.gz -C ~
+
+# 3. 在 HPC 上重定位 zsh-bin 内置路径（fpath / terminfo / help）
+# （每次覆盖同步 ~/.local/bin/zsh 后需重新执行一次）
+~/.local/share/zsh/5.8/scripts/relocate
 ```
 
 ### 5.2 离线 HPC 的 chezmoi 配置同步
