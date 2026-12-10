@@ -3,8 +3,8 @@
 {{- $resurrectURL  := "https://github.com/tmux-plugins/tmux-resurrect/archive/refs/heads/master.tar.gz" -}}
 {{- $continuumURL  := "https://github.com/tmux-plugins/tmux-continuum/archive/refs/heads/master.tar.gz" -}}
 {{- $thumbsURL     := gitHubLatestReleaseAssetURL "fcsonline/tmux-thumbs" "tmux-thumbs_*_x86_64-unknown-linux-musl.tar.gz" -}}
-{{- $thumbsVer     := regexFind "[0-9]+\\.[0-9]+\\.[0-9]+" (base $thumbsURL) -}}
-{{- $thumbsCargo   := printf "https://raw.githubusercontent.com/fcsonline/tmux-thumbs/v%s/Cargo.toml" $thumbsVer -}}
+{{- $thumbsTag     := (gitHubLatestRelease "fcsonline/tmux-thumbs").GetTagName -}}
+{{- $thumbsCargo   := printf "https://raw.githubusercontent.com/fcsonline/tmux-thumbs/%s/Cargo.toml" $thumbsTag -}}
 
 # ==============================================================================
 # Tmux plugins (runtime files only — excludes docs, tests, README, Rust src)
