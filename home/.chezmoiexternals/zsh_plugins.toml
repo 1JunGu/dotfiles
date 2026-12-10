@@ -24,7 +24,20 @@
     type = "archive"
     url = {{ $syntaxURL | quote }}
     stripComponents = 1
-    include = ["zsh-syntax-highlighting.zsh", ".version", ".revision-hash", "highlighters/*/*.zsh"]
+    include = [
+        "*/zsh-syntax-highlighting.zsh",
+        "*/.version",
+        "*/.revision-hash",
+        "*/highlighters",
+        "*/highlighters/brackets",
+        "*/highlighters/cursor",
+        "*/highlighters/line",
+        "*/highlighters/main",
+        "*/highlighters/pattern",
+        "*/highlighters/regexp",
+        "*/highlighters/root",
+        "*/highlighters/*/*.zsh",
+    ]
     refreshPeriod = "4320h" # 180 days (~6 months)
 
 {{- end }}

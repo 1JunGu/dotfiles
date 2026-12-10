@@ -29,7 +29,7 @@
     type = "archive"
     url = {{ $resurrectURL | quote }}
     stripComponents = 1
-    include = ["resurrect.tmux", "scripts/**", "strategies/**", "save_command_strategies/**"]
+    include = ["*/resurrect.tmux", "*/scripts/**", "*/strategies/**", "*/save_command_strategies/**"]
     refreshPeriod = "4320h" # 180 days (~6 months)
 
 # --- tmux-continuum ---
@@ -37,7 +37,7 @@
     type = "archive"
     url = {{ $continuumURL | quote }}
     stripComponents = 1
-    include = ["continuum.tmux", "scripts/**"]
+    include = ["*/continuum.tmux", "*/scripts/**"]
     refreshPeriod = "4320h" # 180 days (~6 months)
 
 {{- end }}
