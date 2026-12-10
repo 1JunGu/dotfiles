@@ -160,9 +160,26 @@ tar -xzf offline-tools.tar.gz -C ~
 
 若本地可通过 SSH 连接离线 HPC，推荐在本地 chezmoi 仓库添加 HPC 为 Git remote，避免反复打包仓库：
 
+#### 首次部署到全新 HPC（远端尚无仓库）
+
 ```bash
-git remote add hpc ssh://hpc/~/.local/share/chezmoi
+# 1. 在新 HPC 上初始化空 Git 仓库（使用 cd 兼容 Git < 1.8.5）
+mkdir -p ~/.local/share/chezmoi && cd ~/.local/share/chezmoi && git init
+
+# 2. 在本地添加 remote 并推送到中转分支 incoming
+cd ~/.local/share/chezmoi
+git remote add hpc ssh://<hpc>/~/.local/share/chezmoi
+git push hpc main:incoming -f
+
+# 3. 在新 HPC 上检出 main 并初始化 chezmoi（System 选 server）
+cd ~/.local/share/chezmoi
+git checkout -b main incoming
+~/.local/bin/chezmoi init --apply
 ```
+
+> 若无法直连 SSH 推送，可在本地打包 `git bundle create chezmoi.bundle --all` 传至 HPC，再执行 `git clone chezmoi.bundle ~/.local/share/chezmoi && ~/.local/bin/chezmoi init --apply`。
+
+#### 日常更新同步
 
 > [!IMPORTANT]
 > HPC 上的 `~/.local/share/chezmoi` 是**非裸仓库（带工作区）**，Git 默认会拒绝向其当前检出的 `main` 分支直接 `git push`（报错 `refusing to update checked out branch`）。根据 HPC 上 Git 版本的不同，按以下方式同步：
