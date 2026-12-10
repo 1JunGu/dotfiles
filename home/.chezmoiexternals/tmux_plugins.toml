@@ -1,0 +1,86 @@
+{{- if and (eq .system "client") (ne .chezmoi.os "windows") }}
+{{- $powerURL      := "https://github.com/wfxr/tmux-power/archive/refs/heads/master.tar.gz" -}}
+{{- $resurrectURL  := "https://github.com/tmux-plugins/tmux-resurrect/archive/refs/heads/master.tar.gz" -}}
+{{- $continuumURL  := "https://github.com/tmux-plugins/tmux-continuum/archive/refs/heads/master.tar.gz" -}}
+{{- $thumbsURL     := gitHubLatestReleaseAssetURL "fcsonline/tmux-thumbs" "tmux-thumbs_*_x86_64-unknown-linux-musl.tar.gz" -}}
+{{- $thumbsVer     := regexFind "[0-9]+\\.[0-9]+\\.[0-9]+" (base $thumbsURL) -}}
+{{- $thumbsCargo   := printf "https://raw.githubusercontent.com/fcsonline/tmux-thumbs/v%s/Cargo.toml" $thumbsVer -}}
+
+# ==============================================================================
+# Tmux plugins (runtime files only — excludes docs, tests, README, Rust src)
+# Installed to both:
+#   - ~/.config/tmux/plugins/                (for this client)
+#   - ~/.local/offline/.config/tmux/plugins/ (for syncing to offline HPCs)
+# ==============================================================================
+
+{{- range $prefix := list "" ".local/offline/" }}
+
+# --- tmux-power (single script) ---
+["{{ $prefix }}.config/tmux/plugins/tmux-power/tmux-power.tmux"]
+    type = "archive-file"
+    url = {{ $powerURL | quote }}
+    stripComponents = 1
+    path = "tmux-power.tmux"
+    executable = true
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+# --- tmux-resurrect ---
+["{{ $prefix }}.config/tmux/plugins/tmux-resurrect"]
+    type = "archive"
+    url = {{ $resurrectURL | quote }}
+    stripComponents = 1
+    include = ["resurrect.tmux", "scripts/**", "strategies/**", "save_command_strategies/**"]
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+# --- tmux-continuum ---
+["{{ $prefix }}.config/tmux/plugins/tmux-continuum"]
+    type = "archive"
+    url = {{ $continuumURL | quote }}
+    stripComponents = 1
+    include = ["continuum.tmux", "scripts/**"]
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+{{- end }}
+
+# --- tmux-thumbs (Linux x86-64 musl binaries + scripts + matching Cargo.toml) ---
+{{- $thumbsPrefixes := list ".local/offline/" -}}
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") -}}
+{{-   $thumbsPrefixes = list "" ".local/offline/" -}}
+{{- end -}}
+{{- range $prefix := $thumbsPrefixes }}
+
+["{{ $prefix }}.config/tmux/plugins/tmux-thumbs/tmux-thumbs.tmux"]
+    type = "archive-file"
+    url = {{ $thumbsURL | quote }}
+    path = "tmux-thumbs.tmux"
+    executable = true
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+["{{ $prefix }}.config/tmux/plugins/tmux-thumbs/tmux-thumbs.sh"]
+    type = "archive-file"
+    url = {{ $thumbsURL | quote }}
+    path = "tmux-thumbs.sh"
+    executable = true
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+["{{ $prefix }}.config/tmux/plugins/tmux-thumbs/Cargo.toml"]
+    type = "file"
+    url = {{ $thumbsCargo | quote }}
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+["{{ $prefix }}.config/tmux/plugins/tmux-thumbs/target/release/thumbs"]
+    type = "archive-file"
+    url = {{ $thumbsURL | quote }}
+    path = "thumbs"
+    executable = true
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+["{{ $prefix }}.config/tmux/plugins/tmux-thumbs/target/release/tmux-thumbs"]
+    type = "archive-file"
+    url = {{ $thumbsURL | quote }}
+    path = "tmux-thumbs"
+    executable = true
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+{{- end }}
+{{- end }}
