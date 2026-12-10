@@ -152,12 +152,21 @@ tar -xzf offline-tools.tar.gz -C ~
 
 ### 5.2 离线 HPC 的 chezmoi 配置同步
 
-若本地可通过 SSH 连接离线 HPC，推荐在本地 chezmoi 仓库添加 HPC 为 Git remote，避免反复打包仓库：
+若本地可通过 SSH 连接离线 HPC，推荐在本地 chezmoi 仓库添加 HPC 为 Git remote，避免反复打包仓库。
+
+> [!IMPORTANT]
+> HPC 上的 `~/.local/share/chezmoi` 是**非裸仓库（带工作区）**，Git 默认会拒绝向其当前检出的分支（`main`）直接 `git push`（报错 `refusing to update checked out branch`）。**首次同步前**，需在 HPC 端执行一次以下配置，允许推送时自动同步工作区（若远端有未提交的修改则会安全拒绝，不会覆盖）：
+> ```bash
+> # 登录到 HPC 后执行：
+> git -C ~/.local/share/chezmoi config receive.denyCurrentBranch updateInstead
+> ```
+
+配置完成后，即可在本地直接推送与拉取：
 
 ```bash
-git remote add orise ssh://orise/~/.local/share/chezmoi
-git push orise main    # 把本地改动推到离线 HPC
-git fetch orise        # 拉回在 HPC 上做的提交
+git remote add hpc ssh://hpc/~/.local/share/chezmoi
+git push hpc main    # 把本地改动推到离线 HPC（自动更新远端工作区）
+git fetch hpc        # 拉回在 HPC 上做的提交
 ```
 
 在 HPC 上收到更新后只需执行 `chezmoi apply` 即可生效。单机特有的路径或别名统一放到 `~/.zshrc.local`（不纳入 Git 管理）。
