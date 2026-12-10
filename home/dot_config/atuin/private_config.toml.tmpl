@@ -24,10 +24,10 @@
 # timezone = "local"
 
 ## enable or disable automatic sync
-# auto_sync = true
+auto_sync = {{ eq .system "client" }}
 
 ## enable or disable automatic update checks
-# update_check = true
+update_check = {{ eq .system "client" }}
 
 ## which release channel to follow with `atuin update` and update checks
 ## "stable" for stable releases only, "nightly" to also receive prereleases
@@ -267,7 +267,7 @@ search_mode = "fuzzy"
 # strategy = "auto"
 
 [daemon]
-enabled = false
+enabled = {{ eq .system "client" }}
 autostart = true
 ## Enables using the daemon to sync.
 # enabled = false
@@ -361,7 +361,7 @@ enabled = true
 [ui]
 
 [ai]
-enabled = true
+enabled = {{ eq .system "client" }}
 ## Columns to display in the interactive search, from left to right.
 ## The selection indicator (" > ") is always shown first implicitly.
 ##
