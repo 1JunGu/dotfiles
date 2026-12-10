@@ -1,0 +1,15 @@
+# .bash_profile (managed by chezmoi for HPC/server)
+
+# Get the aliases and functions
+#if [ -f ~/.bashrc ]; then
+#    . ~/.bashrc
+#fi
+
+# Purge default HPC modules loaded at login if Environment Modules / Lmod is present
+type module >/dev/null 2>&1 && module purge
+
+# Switch interactive login shell to user-installed zsh (when chsh is unavailable on HPC)
+if [[ $- == *i* && -x "$HOME/.local/bin/zsh" ]]; then
+    export SHELL="$HOME/.local/bin/zsh"
+    exec "$SHELL" -l
+fi
