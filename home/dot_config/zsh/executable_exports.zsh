@@ -1,6 +1,7 @@
-# PATH
-typeset -U path # unique path entries
+# PATH & MANPATH
+typeset -U path manpath # unique path and manpath entries
 path=($HOME/.local/bin $HOME/.local/self_bin $path) # add custom bin directories to the front of the path
+manpath=($HOME/.local/share/man $manpath '') # trailing '' keeps default system manpaths
 
 # editors
 export EDITOR=nvim
