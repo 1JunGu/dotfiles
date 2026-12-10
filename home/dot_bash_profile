@@ -10,6 +10,7 @@ type module >/dev/null 2>&1 && module purge
 
 # Switch interactive login shell to user-installed zsh (when chsh is unavailable on HPC)
 if [[ $- == *i* && -x "$HOME/.local/bin/zsh" ]]; then
+    unset FPATH # Avoid inheriting bash/Lmod FPATH which overrides zsh's built-in fpath
     export SHELL="$HOME/.local/bin/zsh"
     exec "$SHELL" -l
 fi

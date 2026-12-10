@@ -8,6 +8,11 @@ source "$XDG_CONFIG_HOME/zsh/exports.zsh"
 source "$XDG_CONFIG_HOME/zsh/aliases.zsh"
 source "$XDG_CONFIG_HOME/zsh/functions.zsh"
 
+# Guard against inherited FPATH (e.g. from bash/Lmod) overriding zsh's built-in functions
+if [[ -d "$HOME/.local/share/zsh/$ZSH_VERSION/functions" ]] && (( ! $fpath[(Ie)$HOME/.local/share/zsh/$ZSH_VERSION/functions] )); then
+    fpath+=("$HOME/.local/share/zsh/$ZSH_VERSION/functions")
+fi
+
 # zsh plugins (managed via chezmoiexternals; synced to offline HPC via ~/.local/offline/)
 [[ -f "${XDG_DATA_HOME}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
     source "${XDG_DATA_HOME}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
