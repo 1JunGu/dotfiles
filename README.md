@@ -152,24 +152,32 @@ tar -xzf offline-tools.tar.gz -C ~
 
 ### 5.2 离线 HPC 的 chezmoi 配置同步
 
-若本地可通过 SSH 连接离线 HPC，推荐在本地 chezmoi 仓库添加 HPC 为 Git remote，避免反复打包仓库。
-
-> [!IMPORTANT]
-> HPC 上的 `~/.local/share/chezmoi` 是**非裸仓库（带工作区）**，Git 默认会拒绝向其当前检出的分支（`main`）直接 `git push`（报错 `refusing to update checked out branch`）。**首次同步前**，需在 HPC 端执行一次以下配置，允许推送时自动同步工作区（若远端有未提交的修改则会安全拒绝，不会覆盖）：
-> ```bash
-> # 登录到 HPC 后执行：
-> git -C ~/.local/share/chezmoi config receive.denyCurrentBranch updateInstead
-> ```
-
-配置完成后，即可在本地直接推送与拉取：
+若本地可通过 SSH 连接离线 HPC，推荐在本地 chezmoi 仓库添加 HPC 为 Git remote，避免反复打包仓库：
 
 ```bash
 git remote add hpc ssh://hpc/~/.local/share/chezmoi
-git push hpc main    # 把本地改动推到离线 HPC（自动更新远端工作区）
-git fetch hpc        # 拉回在 HPC 上做的提交
 ```
 
-在 HPC 上收到更新后只需执行 `chezmoi apply` 即可生效。单机特有的路径或别名统一放到 `~/.zshrc.local`（不纳入 Git 管理）。
+> [!IMPORTANT]
+> HPC 上的 `~/.local/share/chezmoi` 是**非裸仓库（带工作区）**，Git 默认会拒绝向其当前检出的 `main` 分支直接 `git push`（报错 `refusing to update checked out branch`）。根据 HPC 上 Git 版本的不同，按以下方式同步：
+
+- **通用方式（推荐，兼容 CentOS 7 / Git 1.8 等老旧超算）**：推送到中转分支 `incoming`，再在 HPC 上快进合并：
+  ```bash
+  # 1. 本地推送到远端 incoming 分支（不触碰远端当前检出的 main）
+  git push hpc main:incoming -f
+
+  # 2. 在 HPC 上合并并应用
+  cd ~/.local/share/chezmoi && git merge --ff-only incoming && chezmoi apply
+  ```
+- **若 HPC 的 Git ≥ 2.3**：也可在 HPC 上一次性开启 `updateInstead`，之后即可直接 `git push hpc main` 自动更新工作区：
+  ```bash
+  # 在 HPC 上执行一次（注意：Git < 2.3 不支持 updateInstead，会报 bad config value）
+  cd ~/.local/share/chezmoi && git config receive.denyCurrentBranch updateInstead
+  # 之后本地直接推送：
+  git push hpc main
+  ```
+
+需要把在 HPC 上做的提交拉回本地时，在本地执行 `git fetch hpc`。单机特有的路径或别名统一放到 `~/.zshrc.local`（不纳入 Git 管理）。
 
 ---
 
