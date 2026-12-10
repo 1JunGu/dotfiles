@@ -1,7 +1,5 @@
 {{- if and (eq .system "client") (ne .chezmoi.os "windows") }}
 {{- $chezmoiURL  := gitHubLatestReleaseAssetURL "twpayne/chezmoi" "chezmoi_*_linux-musl_amd64.tar.gz" -}}
-{{- $zshURL      := gitHubLatestReleaseAssetURL "romkatv/zsh-bin" "zsh-*-linux-x86_64.tar.gz" -}}
-{{- $zshVer      := regexFind "[0-9]+\\.[0-9]+(\\.[0-9]+)?" (base $zshURL) -}}
 {{- $tmuxURL     := gitHubLatestReleaseAssetURL "tmux/tmux-builds" "tmux-*-linux-x86_64.tar.gz" -}}
 {{- $fzfURL      := gitHubLatestReleaseAssetURL "junegunn/fzf" "fzf-*-linux_amd64.tar.gz" -}}
 {{- $atuinURL    := gitHubLatestReleaseAssetURL "atuinsh/atuin" "atuin-x86_64-unknown-linux-musl.tar.gz" -}}
@@ -32,28 +30,6 @@
     type = "archive-file"
     url = {{ $chezmoiURL | quote }}
     path = "completions/chezmoi.zsh"
-    refreshPeriod = "4320h"
-
-# --- zsh (romkatv/zsh-bin static relocatable build) ---
-[".local/offline/.local/bin/zsh"]
-    type = "archive-file"
-    url = {{ $zshURL | quote }}
-    path = "bin/zsh"
-    executable = true
-    refreshPeriod = "4320h"
-
-[".local/offline/.local/share/terminfo"]
-    type = "archive"
-    url = {{ $zshURL | quote }}
-    stripComponents = 2
-    include = ["share/terminfo/**"]
-    refreshPeriod = "4320h"
-
-[".local/offline/.local/share/zsh/{{ $zshVer }}"]
-    type = "archive"
-    url = {{ $zshURL | quote }}
-    stripComponents = 3
-    include = ["share/zsh/{{ $zshVer }}/**"]
     refreshPeriod = "4320h"
 
 # --- tmux ---

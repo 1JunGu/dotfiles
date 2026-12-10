@@ -76,7 +76,7 @@ flowchart TD
     ├── .chezmoi.toml.tmpl                  # 初始化配置：收集 user/email，判定 system (client/server)
     ├── .chezmoiignore.tmpl                 # 按 OS 与 system 角色过滤不需要部署的文件
     ├── .chezmoiexternals/                  # 外部二进制与插件声明（仅非 Windows 的 client 拉取）
-    │   ├── offline_cli_tools.toml          # 11 个 Linux x86-64 musl/静态 CLI + man + zsh 补全
+    │   ├── offline_cli_tools.toml          # 10 个 Linux x86-64 musl/静态 CLI + man + zsh 补全（不含 zsh，HPC 建议源码自编译）
     │   ├── tmux_plugins.toml               # tmux-power / resurrect / continuum / tmux-thumbs
     │   └── zsh_plugins.toml                # zsh-autosuggestions / zsh-syntax-highlighting
     ├── .chezmoiscripts/
@@ -148,11 +148,13 @@ rsync -avz ~/.local/offline/ <hpc>:~/
 tar -czf offline-tools.tar.gz -C ~/.local/offline .
 # 在 HPC 上执行：
 tar -xzf offline-tools.tar.gz -C ~
-
-# 3. 在 HPC 上重定位 zsh-bin 内置路径（fpath / terminfo / help）
-# （每次覆盖同步 ~/.local/bin/zsh 后需重新执行一次）
-~/.local/share/zsh/5.8/scripts/relocate
 ```
+
+> [!NOTE]
+> `zsh` 本身不在 `~/.local/offline/` 中，建议直接在 HPC 本机源码编译到 `~/.local`（链接系统 ncurses/terminfo，避免静态版 terminfo 兼容问题）。**不要加 `--disable-dynamic`**，因为 Starship 与 `.zshrc` 依赖 `zmodload` 动态模块（`zsh/datetime`、`zsh/mathfunc`、`zsh/complist`）：
+> ```bash
+> ./configure --prefix=$HOME/.local && make -j && make install
+> ```
 
 ### 5.2 离线 HPC 的 chezmoi 配置同步
 
