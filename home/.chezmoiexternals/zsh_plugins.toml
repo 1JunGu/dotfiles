@@ -1,0 +1,31 @@
+{{- if and (eq .system "client") (ne .chezmoi.os "windows") }}
+{{- $autosuggestURL := "https://github.com/zsh-users/zsh-autosuggestions/archive/refs/heads/master.tar.gz" -}}
+{{- $syntaxURL      := "https://github.com/zsh-users/zsh-syntax-highlighting/archive/refs/heads/master.tar.gz" -}}
+
+# ==============================================================================
+# Zsh plugins (runtime files only — excludes test-data, docs, README)
+# Installed to both:
+#   - ~/.local/share/zsh/plugins/                (for this client)
+#   - ~/.local/offline/.local/share/zsh/plugins/ (for syncing to offline HPCs)
+# ==============================================================================
+
+{{- range $prefix := list "" ".local/offline/" }}
+
+# --- zsh-autosuggestions (single file) ---
+["{{ $prefix }}.local/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"]
+    type = "archive-file"
+    url = {{ $autosuggestURL | quote }}
+    stripComponents = 1
+    path = "zsh-autosuggestions.zsh"
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+# --- zsh-syntax-highlighting (core + 7 highlighters, no test-data/) ---
+["{{ $prefix }}.local/share/zsh/plugins/zsh-syntax-highlighting"]
+    type = "archive"
+    url = {{ $syntaxURL | quote }}
+    stripComponents = 1
+    include = ["zsh-syntax-highlighting.zsh", ".version", ".revision-hash", "highlighters/*/*.zsh"]
+    refreshPeriod = "4320h" # 180 days (~6 months)
+
+{{- end }}
+{{- end }}

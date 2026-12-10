@@ -8,16 +8,16 @@ source "$XDG_CONFIG_HOME/zsh/exports.zsh"
 source "$XDG_CONFIG_HOME/zsh/aliases.zsh"
 source "$XDG_CONFIG_HOME/zsh/functions.zsh"
 
-# zap plugin manager
-[ -f "${XDG_DATA_HOME}/zap/zap.zsh" ] && source "${XDG_DATA_HOME}/zap/zap.zsh"
-plug "zsh-users/zsh-autosuggestions"
-plug "zsh-users/zsh-syntax-highlighting"
+# zsh plugins (managed via chezmoiexternals; synced to offline HPC via ~/.local/offline/)
+[[ -f "${XDG_DATA_HOME}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+    source "${XDG_DATA_HOME}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # completions
 ## place completion functions in $HOME/.local/share/zsh/site-functions
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 autoload -Uz compinit
 # remove the zcompdump file if it is older than 24 hours (need extendedglob option)
+setopt extendedglob
 if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
     compinit
 else
@@ -50,6 +50,10 @@ bindkey ',' autosuggest-accept # zsh-autosuggestions
 
 # load machine specific zshrc
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# zsh-syntax-highlighting (must be sourced after widgets/keybinds)
+[[ -f "${XDG_DATA_HOME}/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+    source "${XDG_DATA_HOME}/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 #starship, should be the last line of .zshrc
 (( $+commands[starship] )) && eval "$(starship init zsh)"
