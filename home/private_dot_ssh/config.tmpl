@@ -22,8 +22,8 @@ Host git.gitlab.dkrz.de
 
 ## Global settings
 Host *
-    ServerAliveInterval 120
-    ServerAliveCountMax 15
+    ServerAliveInterval 15   # time interval between sending hearbeat message during silent
+    ServerAliveCountMax 3    # max retry before disconnection
     TCPKeepAlive yes
 
     #security
