@@ -53,6 +53,12 @@ Host oracle oracle-panel
 Host oracle-panel
     LocalForward 127.0.0.1:12121 127.0.0.1:12121
     ExitOnForwardFailure yes
+Host wsl2
+    HostName 127.0.0.1
+    Port 2222
+    User jungu
+    IdentifyFile ~/.ssh/id_ed25519_person
+    IdentitiesOnly yes
 
 ## computing resources in LACAR
 Host gitustc
