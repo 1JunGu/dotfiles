@@ -6,6 +6,15 @@ Host github.com
     StrictHostKeyChecking no
     IdentitiesOnly yes
     IdentityFile ~/.ssh/id_ed25519_person
+{{- if ne .chezmoi.os "windows" }}
+    ControlMaster no
+    ControlPersist no
+{{- end }}
+{{- if eq .chezmoi.os "linux" }}
+{{-   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+    ProxyCommand nc -X 5 -x 127.0.0.1:7890 %h %p
+{{-   end }}
+{{- end }}
 
 ## DKRZ Gitlab
 Host gitlab.dkrz.de
