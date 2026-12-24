@@ -36,6 +36,10 @@ alias rm='rm -i'
 ## New methos using OSC52
 [[ -f $HOME/.local/self_bin/yank ]] && alias pw='pwd |tee /dev/fd/2 |yank' #need self_bin/yank and /dev/fd/1 represents the stdout
 
+## HPC specific
+(( $+commands[squeue] )) && alias squeue='squeue -u $USER -o "%.10i %.9P %.60j %.6u %.2t %.10M %.6D %R"'
+
+
 ##vim or neovim
 #alias vim='vim -u /home/export/online1/mdt00/shisuan/swustc/jungu/.config/vim/.vimrc'
 
