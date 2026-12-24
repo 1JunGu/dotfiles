@@ -135,9 +135,11 @@ Host orise orise-agent
         UserKnownHostsFile /dev/null
     {{ end }}   
 Host orise-agent
-    RemoteForward 127.0.0.1:3425 127.0.0.1:3425
-    ExitOnForwardFailure yes
+    #RemoteForward 127.0.0.1:3425 127.0.0.1:3425
+    #ExitOnForwardFailure yes
     RequestTTY No
+    IPQoS none
+    Compression yes
 
 ## Computing resources in Fudan University
 Host scnet scnet-agent
@@ -147,9 +149,11 @@ Host scnet scnet-agent
     IdentitiesOnly yes
     IdentityFile ~/.ssh/scnet_xian_expire
 Host scnet-agent
-    RemoteForward 127.0.0.1:3425 127.0.0.1:3425
-    ExitOnForwardFailure yes
+    #RemoteForward 127.0.0.1:3425 127.0.0.1:3425
+    #ExitOnForwardFailure yes
     RequestTTY No
+    IPQoS none
+    Compression yes
 
 Host fdu_sms
     HostName {{ (bitwardenFields "item" "sms@fdu").hostname.value }}
